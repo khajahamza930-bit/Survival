@@ -41,6 +41,7 @@ func process_movement() -> void:
 	if direction != Vector2.ZERO:
 		velocity = direction * SPEED
 		last_direction = direction
+		update_hitbox_offset()
 	else:
 		velocity = Vector2.ZERO
 	
@@ -88,3 +89,7 @@ func update_hitbox_offset() -> void:
 			hitbox.position = Vector2(-x, y)
 		Vector2.RIGHT:
 			hitbox.position = Vector2(x, y)
+		Vector2.UP:
+			hitbox.position = Vector2(y, -x)
+		Vector2.DOWN:
+			hitbox.position = Vector2(-y, x)
