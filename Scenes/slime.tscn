@@ -160,9 +160,16 @@ animations = [{
 "speed": 8.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l3c5t"]
+size = Vector2(18, 16)
+
 [node name="slime" type="CharacterBody2D" unique_id=402561922]
 scale = Vector2(2, 2)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=549628153]
 sprite_frames = SubResource("SpriteFrames_l3c5t")
 animation = &"idel"
+autoplay = "idel"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=843234076]
+shape = SubResource("RectangleShape2D_l3c5t")
