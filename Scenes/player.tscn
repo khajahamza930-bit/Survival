@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://i3w0puggc1vu" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://5w31ta2un1m" path="res://assets/images/player/Player.png" id="1_v0iea"]
+[ext_resource type="AudioStream" uid="uid://dxb77okgdxe8v" path="res://assets/audio/530444__mellau__whoosh-short-4.wav" id="3_6t5aa"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tr34o"]
 atlas = ExtResource("1_v0iea")
@@ -226,7 +227,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_w3r5l")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_down",
 "speed": 10.0
 }, {
@@ -243,7 +244,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_g22mp")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_right",
 "speed": 10.0
 }, {
@@ -260,7 +261,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_55qss")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack_up",
 "speed": 10.0
 }, {
@@ -427,3 +428,8 @@ script = ExtResource("1_cvnsp")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1874851759]
 sprite_frames = SubResource("SpriteFrames_hqrjl")
 animation = &"attack_up"
+
+[node name="SwingSword" type="AudioStreamPlayer2D" parent="." unique_id=2032698010]
+stream = ExtResource("3_6t5aa")
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
