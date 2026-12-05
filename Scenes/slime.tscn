@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bxt8r8mnenrxi"]
 
 [ext_resource type="Texture2D" uid="uid://do65dqvq8dyy8" path="res://assets/images/enemies/Slime_Green.png" id="1_jokqx"]
+[ext_resource type="Script" uid="uid://cbsj8r00m1awd" path="res://Scripts/slime.gd" id="1_swwnm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_swwnm"]
 atlas = ExtResource("1_jokqx")
@@ -163,8 +164,12 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l3c5t"]
 size = Vector2(18, 16)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_l3c5t"]
+radius = 150.0
+
 [node name="slime" type="CharacterBody2D" unique_id=402561922]
 scale = Vector2(2, 2)
+script = ExtResource("1_swwnm")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=549628153]
 sprite_frames = SubResource("SpriteFrames_l3c5t")
@@ -173,3 +178,10 @@ autoplay = "idel"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=843234076]
 shape = SubResource("RectangleShape2D_l3c5t")
+
+[node name="Sight" type="Area2D" parent="." unique_id=979371282]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sight" unique_id=484403632]
+shape = SubResource("CircleShape2D_l3c5t")
+
+[connection signal="body_entered" from="Sight" to="." method="_on_sight_body_entered"]

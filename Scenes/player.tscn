@@ -421,6 +421,9 @@ animations = [{
 "speed": 7.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqrjl"]
+size = Vector2(10, 7.25)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l3c5t"]
 size = Vector2(15, 15)
 
@@ -430,8 +433,11 @@ script = ExtResource("1_cvnsp")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1874851759]
 sprite_frames = SubResource("SpriteFrames_hqrjl")
-animation = &"attack_right"
-frame = 1
+animation = &"idle_right"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=504770047]
+position = Vector2(-0.25, 3.625)
+shape = SubResource("RectangleShape2D_hqrjl")
 
 [node name="SwingSword" type="AudioStreamPlayer2D" parent="." unique_id=2032698010]
 stream = ExtResource("3_6t5aa")

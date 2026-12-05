@@ -9,4 +9,4 @@
 position = Vector2(505, 256)
 
 [node name="slime" parent="." unique_id=402561922 instance=ExtResource("2_bo1nx")]
-position = Vector2(606, 381)
+position = Vector2(851, 316)
