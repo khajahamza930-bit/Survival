@@ -119,6 +119,6 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 		print("SLIME HIT!")
 
 		if body.has_method("take_damage"):
-			body.take_damage(strength)
+			body.take_damage(strength, position)
 		else:
 			print("Slime does not have take_damage()!")
