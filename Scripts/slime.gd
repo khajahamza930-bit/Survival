@@ -1,73 +1,90 @@
+
 extends CharacterBody2D
 
-const SPEED: float = 100.0
+const SPEED = 100.0
 
+var health: int = 100
 var target: Node2D = null
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var sight: Area2D = $Sight
+@onready var take_damage_sound: AudioStreamPlayer2D = $TakeDamage
 
 
 func _ready() -> void:
-	# Ensure idle plays immediately when the Slime spawns.
-	_play_animation("idle")
+	print("Slime is ready!")
 
-	# Safeguard: ensure Sight signals are connected even if disconnected in the editor.
 	if not sight.body_entered.is_connected(_on_sight_body_entered):
 		sight.body_entered.connect(_on_sight_body_entered)
+
 	if not sight.body_exited.is_connected(_on_sight_body_exited):
 		sight.body_exited.connect(_on_sight_body_exited)
+
+	animated_sprite_2d.play("idle")
 
 
 func _physics_process(_delta: float) -> void:
 	if target != null:
+		if not is_instance_valid(target):
+			target = null
+			velocity = Vector2.ZERO
+			animated_sprite_2d.play("idle")
+			return
+
 		_attack()
 	else:
 		velocity = Vector2.ZERO
 		move_and_slide()
 
 
-func _attack() -> void:
-	if not is_instance_valid(target):
-		target = null
-		velocity = Vector2.ZERO
-		_play_animation("idle")
-		return
+# FOLLOW PLAYER
 
-	var to_target: Vector2 = target.global_position - global_position
-	if to_target.length() > 1.0:
-		velocity = to_target.normalized() * SPEED
-	else:
-		velocity = Vector2.ZERO
+func _attack() -> void:
+	var direction = (target.global_position - global_position).normalized()
+
+	velocity = direction * SPEED
 
 	move_and_slide()
-	_play_animation("attack")
+
+	animated_sprite_2d.play("attack")
 
 
-func _play_animation(anim_name: StringName) -> void:
-	if animated_sprite_2d.sprite_frames == null:
-		push_warning("Slime AnimatedSprite2D has no SpriteFrames assigned.")
+# TAKE DAMAGE
+
+func take_damage(damage: int) -> void:
+	if health <= 0:
 		return
-	if not animated_sprite_2d.sprite_frames.has_animation(anim_name):
-		push_warning("Slime is missing animation: " + String(anim_name))
-		return
-	if animated_sprite_2d.animation != anim_name or not animated_sprite_2d.is_playing():
-		animated_sprite_2d.play(anim_name)
 
+	health -= damage
+	health = max(health, 0)
+
+	print("SLIME TOOK DAMAGE!")
+	print("Remaining Health: ", health)
+	take_damage_sound.play()
+
+	if health <= 0:
+		print("SLIME DEFEATED!")
+		queue_free()
+
+
+# PLAYER ENTERS SIGHT
 
 func _on_sight_body_entered(body: Node2D) -> void:
-	print("BODY ENTERED: ", body.name, " | groups: ", body.get_groups())
+	print("BODY ENTERED: ", body.name)
 
-	if body.is_in_group("player") or body.name == "Player":
+	if body.name.to_lower() == "player":
 		print("PLAYER DETECTED!")
 		target = body
 
+
+# PLAYER LEAVES SIGHT
 
 func _on_sight_body_exited(body: Node2D) -> void:
 	print("BODY EXITED: ", body.name)
 
 	if body == target:
+		print("PLAYER LEFT SIGHT!")
+
 		target = null
 		velocity = Vector2.ZERO
-		_play_animation("idle")
-		print("PLAYER LEFT SIGHT!")
+		animated_sprite_2d.play("idle")
