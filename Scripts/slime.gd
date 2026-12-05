@@ -1,7 +1,8 @@
 
 extends CharacterBody2D
 
-const SPEED = 100.0
+const SPEED: int = 100
+const KNOCKBACK_FORCE: int = 100
 
 var health: int = 100
 var target: Node2D = null
@@ -51,7 +52,7 @@ func _attack() -> void:
 
 # TAKE DAMAGE
 
-func take_damage(damage: int) -> void:
+func take_damage(damage: int, attacker_position: Vector2) -> void:
 	if health <= 0:
 		return
 
@@ -61,6 +62,13 @@ func take_damage(damage: int) -> void:
 	print("SLIME TOOK DAMAGE!")
 	print("Remaining Health: ", health)
 	take_damage_sound.play()
+	
+	# knockback
+	var knockback_direction = (position - attacker_position).normalized()
+	var target_position = position + knockback_direction * KNOCKBACK_FORCE
+	
+	var tween = create_tween()
+	tween.tween_property(self, "position", target_position, 0.5)
 
 	if health <= 0:
 		print("SLIME DEFEATED!")
