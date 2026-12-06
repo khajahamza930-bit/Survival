@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b4fj3avgleutw"]
+
+[ext_resource type="Texture2D" uid="uid://bq5iiou75rede" path="res://assets/images/UI/LifeBarMiniUnder.png" id="1_m34ix"]
+[ext_resource type="Script" uid="uid://bq2cw6mmkclri" path="res://Scripts/health_bar.gd" id="1_qay8w"]
+[ext_resource type="Texture2D" uid="uid://btfk21x7kj1pg" path="res://assets/images/UI/LifeBarMiniProgress.png" id="2_qay8w"]
+
+[node name="HealthBar" type="Node2D" unique_id=901243583]
+script = ExtResource("1_qay8w")
+
+[node name="HelthUnder" type="Sprite2D" parent="." unique_id=1859068139]
+texture = ExtResource("1_m34ix")
+centered = false
+
+[node name="Health" type="Sprite2D" parent="." unique_id=1199325171]
+texture = ExtResource("2_qay8w")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 18, 4)

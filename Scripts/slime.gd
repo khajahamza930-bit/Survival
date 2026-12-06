@@ -11,6 +11,7 @@ var target: Node2D = null
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var sight: Area2D = $Sight
 @onready var take_damage_sound: AudioStreamPlayer2D = $TakeDamage
+@onready var health_bar: Node2D = $HealthBar
 
 
 func _ready() -> void:
@@ -61,6 +62,7 @@ func take_damage(damage: int, attacker_position: Vector2) -> void:
 		return
 
 	health -= damage
+	health_bar.update_health(health)
 	health = max(health, 0)
 
 	print("SLIME TOOK DAMAGE!")
