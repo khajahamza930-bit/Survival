@@ -140,7 +140,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_uu7bc")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"die",
 "speed": 8.0
 }, {
@@ -176,7 +176,7 @@ script = ExtResource("1_swwnm")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=549628153]
 sprite_frames = SubResource("SpriteFrames_l3c5t")
-animation = &"idle"
+animation = &"die"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=843234076]
