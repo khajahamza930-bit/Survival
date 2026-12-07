@@ -12,7 +12,20 @@ func _ready() -> void:
 	if exit:
 		exit.body_entered.connect(_on_exit_body_entered)
 
+ # LEVEL MANAGMENT
+
+func _load_level(level_number: int) -> void:
+	if current_level_root:
+		current_level_root.queue_free()
+		
+		
+ # CHANGE LEVEL
+
+# SIGNAL HANDLES
 
 func _on_exit_body_entered(body: Node2D) -> void:
-	print(body.name)
+	if body.name == "Player":
+		level += 1
+		print(level)
+	
 	

@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://3kscnkwwy2m0"]
+
+[ext_resource type="PackedScene" uid="uid://c6fht5wgru3c2" path="res://Scenes/levels/base_level.tscn" id="1_mkwgf"]
+
+[node name="LevelRoot" unique_id=1586652597 instance=ExtResource("1_mkwgf")]
