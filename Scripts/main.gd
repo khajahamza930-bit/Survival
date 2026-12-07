@@ -20,12 +20,19 @@ func _load_level(level_number: int) -> void:
 		
 		
  # CHANGE LEVEL
+	var level_path ="res://Scenes/levels/level_%s.tscn" % level_number
+	current_level_root = load(level_path).instantiate()
+	add_child(current_level_root)
+	current_level_root.name = "LevelRoot"
+	
+func 
 
-# SIGNAL HANDLES
+ # SIGNAL HANDLES
 
 func _on_exit_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		level += 1
 		print(level)
+		call_deferred("_load_level",level)
 	
 	
