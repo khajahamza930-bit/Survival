@@ -5,8 +5,26 @@
 
 [node name="LevelRoot" unique_id=1586652597 instance=ExtResource("1_tjgfl")]
 
-[node name="Slime2" parent="Enemies" parent_id_path=PackedInt32Array(1234405570) index="1" unique_id=402561922 instance=ExtResource("2_u4prk")]
-position = Vector2(1156, 454)
+[node name="Slime" parent="Enemies" parent_id_path=PackedInt32Array(1234405570) index="0" unique_id=402561922]
+position = Vector2(745, 424)
 
-[node name="Slime3" parent="Enemies" parent_id_path=PackedInt32Array(1234405570) index="2" unique_id=287862368 instance=ExtResource("2_u4prk")]
-position = Vector2(850, 1113)
+[node name="Slime5" parent="Enemies" parent_id_path=PackedInt32Array(1234405570) index="1" unique_id=920928664 instance=ExtResource("2_u4prk")]
+position = Vector2(1968, 314)
+
+[node name="Slime6" parent="Enemies" parent_id_path=PackedInt32Array(1234405570) index="2" unique_id=287862368 instance=ExtResource("2_u4prk")]
+position = Vector2(887, 1065)
+
+[node name="Slime2" parent="Enemies" parent_id_path=PackedInt32Array(1234405570) index="3" unique_id=1604917045]
+position = Vector2(2349, 737)
+
+[node name="Slime7" parent="Enemies" parent_id_path=PackedInt32Array(1234405570) index="4" unique_id=1468244002 instance=ExtResource("2_u4prk")]
+position = Vector2(1320, 359)
+
+[node name="Slime8" parent="Enemies" parent_id_path=PackedInt32Array(1234405570) index="5" unique_id=101513314 instance=ExtResource("2_u4prk")]
+position = Vector2(1511, 1083)
+
+[node name="Slime3" parent="Enemies" parent_id_path=PackedInt32Array(1234405570) index="6" unique_id=1446016189]
+position = Vector2(408, 782)
+
+[node name="Slime4" parent="Enemies" parent_id_path=PackedInt32Array(1234405570) index="7" unique_id=1990001927]
+position = Vector2(2088, 1138)
