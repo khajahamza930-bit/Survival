@@ -5,7 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://c8whujwb3ujkt" path="res://assets/images/tileset/Water_Tile.png" id="3_pe5gb"]
 [ext_resource type="PackedScene" uid="uid://dn36ipotr4v6y" path="res://Scenes/player.tscn" id="3_yep4q"]
 [ext_resource type="Texture2D" uid="uid://b82540kuuxngy" path="res://assets/images/tileset/Oak_Tree.png" id="4_jc2o4"]
+[ext_resource type="Texture2D" uid="uid://bd0xdt4kf4lx2" path="res://assets/images/tileset/Beach_Tile.png" id="4_ogabi"]
 [ext_resource type="PackedScene" uid="uid://bxt8r8mnenrxi" path="res://Scenes/slime.tscn" id="4_pe5gb"]
+[ext_resource type="Texture2D" uid="uid://lcacp7bw658n" path="res://assets/images/tileset/Cliff_Tile.png" id="5_ax2y4"]
 [ext_resource type="Texture2D" uid="uid://bkr4xwglmhhj2" path="res://assets/images/tileset/Outdoor_Decor_Free.png" id="5_m5psn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ht5s7"]
@@ -66,11 +68,48 @@ texture = ExtResource("3_pe5gb")
 2:5/0 = 0
 2:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lu3sm"]
+texture = ExtResource("4_ogabi")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3crse"]
+texture = ExtResource("5_ax2y4")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_l3c5t"]
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_ht5s7")
 sources/1 = SubResource("TileSetAtlasSource_1p3c2")
 sources/2 = SubResource("TileSetAtlasSource_sowye")
+sources/3 = SubResource("TileSetAtlasSource_lu3sm")
+sources/4 = SubResource("TileSetAtlasSource_3crse")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ogabi"]
 texture = ExtResource("4_jc2o4")
