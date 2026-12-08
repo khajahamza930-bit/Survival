@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b8b8esu272173"]
+
+[ext_resource type="PackedScene" uid="uid://c6fht5wgru3c2" path="res://Scenes/levels/base_level.tscn" id="1_tjgfl"]
+[ext_resource type="PackedScene" uid="uid://bxt8r8mnenrxi" path="res://Scenes/slime.tscn" id="2_u4prk"]
+
+[node name="LevelRoot" unique_id=1586652597 instance=ExtResource("1_tjgfl")]
+
+[node name="Slime2" parent="Enemies" parent_id_path=PackedInt32Array(1234405570) index="1" unique_id=402561922 instance=ExtResource("2_u4prk")]
+position = Vector2(1156, 454)
+
+[node name="Slime3" parent="Enemies" parent_id_path=PackedInt32Array(1234405570) index="2" unique_id=287862368 instance=ExtResource("2_u4prk")]
+position = Vector2(850, 1113)

@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://do65dqvq8dyy8" path="res://assets/images/enemies/Slime_Green.png" id="1_jokqx"]
 [ext_resource type="Script" uid="uid://cbsj8r00m1awd" path="res://Scripts/slime.gd" id="1_swwnm"]
 [ext_resource type="AudioStream" uid="uid://dwi6m0amfclyg" path="res://assets/audio/slime-attack-1.wav" id="3_aiwxb"]
+[ext_resource type="PackedScene" uid="uid://b4fj3avgleutw" path="res://Scenes/health_bar.tscn" id="4_paq7w"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_swwnm"]
 atlas = ExtResource("1_jokqx")
@@ -140,7 +141,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_uu7bc")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"die",
 "speed": 8.0
 }, {
@@ -176,7 +177,7 @@ script = ExtResource("1_swwnm")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=549628153]
 sprite_frames = SubResource("SpriteFrames_l3c5t")
-animation = &"idle"
+animation = &"die"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=843234076]
@@ -191,6 +192,9 @@ shape = SubResource("CircleShape2D_l3c5t")
 [node name="TakeDamage" type="AudioStreamPlayer2D" parent="." unique_id=446930104]
 stream = ExtResource("3_aiwxb")
 pitch_scale = 0.75
+
+[node name="HealthBar" parent="." unique_id=901243583 instance=ExtResource("4_paq7w")]
+position = Vector2(-9, 9)
 
 [connection signal="body_entered" from="Sight" to="." method="_on_sight_body_entered"]
 [connection signal="body_exited" from="Sight" to="." method="_on_sight_body_exited"]
