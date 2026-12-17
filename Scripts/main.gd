@@ -1,5 +1,6 @@
-
 extends Node2D
+
+@onready var hud: CanvasLayer = $HUD
 
 var level: int = 0
 var current_level_root: Node = null
@@ -73,6 +74,27 @@ func _load_level(level_number: int) -> void:
 	_setup_level(current_level_root)
 
 
+# FADE TRANSITION
+
+func _transition_to_level(level_number: int) -> void:
+	print("Fading out...")
+
+	await hud.fade(1.0)
+
+	print("Loading level ", level_number, "...")
+
+	_load_level(level_number)
+
+	# Allow the new level and its nodes to enter the scene tree.
+	await get_tree().process_frame
+
+	print("Fading back in...")
+
+	await hud.fade(0.0)
+
+	print("Transition completed!")
+
+
 # SETUP LEVEL
 
 func _setup_level(level_root: Node) -> void:
@@ -127,20 +149,17 @@ func _on_exit_body_entered(body: Node2D) -> void:
 	if is_transitioning or is_restarting:
 		return
 
-	is_transitioning = true
-
-	print("Player reached the exit!")
-
 	if level >= 3:
 		print("Congratulations! All levels completed!")
-		is_transitioning = false
 		return
+
+	is_transitioning = true
 
 	level += 1
 
 	print("Moving to Level ", level)
 
-	call_deferred("_load_level", level)
+	_transition_to_level(level)
 
 
 # PLAYER DEATH HANDLER
@@ -168,6 +187,6 @@ func _restart_level_after_death() -> void:
 	level = 1
 
 	# Restore player health before creating the new player.
-	PlayerStats.health = PlayerStats.max_health
+	PlayerStats.reset()
 
-	_load_level(level)
+	await _transition_to_level(level)

@@ -2,8 +2,11 @@
 
 [ext_resource type="Script" uid="uid://cgm8t48tnbyul" path="res://Scripts/main.gd" id="1_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://c6fht5wgru3c2" path="res://Scenes/levels/base_level.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://y63krfrqrdsv" path="res://Scenes/hud.tscn" id="3_8gbba"]
 
 [node name="Main" type="Node2D" unique_id=1120213940]
 script = ExtResource("1_bo1nx")
 
 [node name="LevelRoot" parent="." unique_id=1586652597 instance=ExtResource("1_jjgbg")]
+
+[node name="HUD" parent="." unique_id=1752295835 instance=ExtResource("3_8gbba")]

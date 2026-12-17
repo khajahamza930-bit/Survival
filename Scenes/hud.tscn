@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://y63krfrqrdsv"]
+
+[ext_resource type="Script" uid="uid://dqgxl8vtd4bl6" path="res://Scripts/hud.gd" id="1_e0onf"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1752295835]
+script = ExtResource("1_e0onf")
+
+[node name="FadeOverlay" type="ColorRect" parent="." unique_id=1137374301]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
