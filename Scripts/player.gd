@@ -1,11 +1,14 @@
 
 extends CharacterBody2D
 
-const SPEED = 300.0
+const SPEED: float = 300.0
 
 var last_direction: Vector2 = Vector2.RIGHT
 var is_attacking: bool = false
 var hitbox_offset: Vector2
+
+var max_health: int = 100
+var health: int = 100
 var strength: int = 20
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
@@ -110,15 +113,31 @@ func update_hitbox_offset() -> void:
 			hitbox.position = Vector2(-y, x)
 
 
-# DETECT ENEMY AND DEAL DAMAGE
+# PLAYER RECEIVES DAMAGE
+
+func take_damage(amount: int) -> void:
+	if health <= 0:
+		return
+
+	health = max(health - amount, 0)
+
+	print("PLAYER TOOK DAMAGE!")
+	print("PLAYER HEALTH: ", health)
+
+	if health <= 0:
+		print("PLAYER DEFEATED!")
+
+
+# PLAYER ATTACKS SLIME
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
-	print("HITBOX DETECTED: ", body.name)
+	print("PLAYER HITBOX DETECTED: ", body.name)
 
-	if is_attacking and body.name.to_lower().begins_with("slime"):
+	if not is_attacking:
+		return
+
+	if body.name.to_lower().begins_with("slime"):
 		print("SLIME HIT!")
 
 		if body.has_method("take_damage"):
-			body.take_damage(strength, position)
-		else:
-			print("Slime does not have take_damage()!")
+			body.take_damage(strength, global_position)

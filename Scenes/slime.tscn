@@ -169,6 +169,9 @@ size = Vector2(18, 16)
 [sub_resource type="CircleShape2D" id="CircleShape2D_l3c5t"]
 radius = 150.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqrjl"]
+size = Vector2(19, 17)
+
 [node name="Slime" type="CharacterBody2D" unique_id=402561922]
 scale = Vector2(2, 2)
 collision_layer = 2
@@ -196,5 +199,11 @@ pitch_scale = 0.75
 [node name="HealthBar" parent="." unique_id=901243583 instance=ExtResource("4_paq7w")]
 position = Vector2(-9, 9)
 
+[node name="Hitbox" type="Area2D" parent="." unique_id=1573852696]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=224171043]
+shape = SubResource("RectangleShape2D_hqrjl")
+
 [connection signal="body_entered" from="Sight" to="." method="_on_sight_body_entered"]
 [connection signal="body_exited" from="Sight" to="." method="_on_sight_body_exited"]
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
