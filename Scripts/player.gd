@@ -1,6 +1,8 @@
 
 extends CharacterBody2D
 
+signal died
+
 const SPEED: float = 300.0
 
 var last_direction: Vector2 = Vector2.RIGHT
@@ -110,11 +112,6 @@ func attack() -> void:
 
 func _on_animated_sprite_2d_animation_finished() -> void:
 	if animated_sprite_2d.animation == "dying":
-		# Stop on the final lying-down frame
-		animated_sprite_2d.stop()
-		animated_sprite_2d.frame = animated_sprite_2d.sprite_frames.get_frame_count("dying") - 1
-
-		print("PLAYER IS LYING DOWN!")
 		return
 
 	if is_attacking:
@@ -206,7 +203,19 @@ func die() -> void:
 	hitbox.set_deferred("monitoring", false)
 	damage_cooldown.stop()
 
-	# Play complete death animation
+	# Start the complete death animation
 	animated_sprite_2d.play("dying")
 
 	print("PLAYER DIED!")
+
+	# Wait until the death animation finishes
+	await animated_sprite_2d.animation_finished
+
+	# Hold the final lying-down frame
+	animated_sprite_2d.stop()
+	animated_sprite_2d.frame = animated_sprite_2d.sprite_frames.get_frame_count("dying") - 1
+
+	print("PLAYER IS LYING DOWN!")
+
+	# Notify the main level script
+	died.emit()
