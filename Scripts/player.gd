@@ -6,6 +6,7 @@ const SPEED: float = 300.0
 var last_direction: Vector2 = Vector2.RIGHT
 var is_attacking: bool = false
 var hitbox_offset: Vector2
+var alive: bool = true
 var max_health: int
 var health: int
 var strength: int = 20
@@ -18,21 +19,31 @@ var strength: int = 20
 
 
 func _ready() -> void:
-	# Load health from signleton
-	health = PlayerStats.health
+	# Load health from PlayerStats
 	max_health = PlayerStats.max_health
+	health = clampi(PlayerStats.health, 0, max_health)
+
+	PlayerStats.health = health
+
 	hitbox_offset = hitbox.position
 	hitbox.monitoring = false
 
+	if health <= 0:
+		die()
+
 
 func _physics_process(_delta: float) -> void:
-
-	if Input.is_action_just_pressed("attack") and not is_attacking:
-		attack()
+	if not alive:
+		velocity = Vector2.ZERO
+		return
 
 	if is_attacking:
 		velocity = Vector2.ZERO
 		move_and_slide()
+		return
+
+	if Input.is_action_just_pressed("attack"):
+		attack()
 		return
 
 	process_movement()
@@ -56,7 +67,7 @@ func process_movement() -> void:
 # ANIMATION
 
 func process_animation() -> void:
-	if is_attacking:
+	if is_attacking or not alive:
 		return
 
 	if velocity != Vector2.ZERO:
@@ -78,9 +89,15 @@ func play_animation(prefix: String, dir: Vector2) -> void:
 # ATTACKING
 
 func attack() -> void:
-	is_attacking = true
+	if not alive or is_attacking:
+		return
 
-	hitbox.monitoring = true
+	is_attacking = true
+	velocity = Vector2.ZERO
+
+	update_hitbox_offset()
+
+	hitbox.set_deferred("monitoring", true)
 
 	swing_sword_sound.play()
 
@@ -89,7 +106,17 @@ func attack() -> void:
 	print("PLAYER ATTACKING!")
 
 
+# ANIMATION FINISHED
+
 func _on_animated_sprite_2d_animation_finished() -> void:
+	if animated_sprite_2d.animation == "dying":
+		# Stop on the final lying-down frame
+		animated_sprite_2d.stop()
+		animated_sprite_2d.frame = animated_sprite_2d.sprite_frames.get_frame_count("dying") - 1
+
+		print("PLAYER IS LYING DOWN!")
+		return
+
 	if is_attacking:
 		is_attacking = false
 		hitbox.set_deferred("monitoring", false)
@@ -120,14 +147,23 @@ func update_hitbox_offset() -> void:
 # PLAYER RECEIVES DAMAGE
 
 func take_damage(amount: int) -> void:
+	if not alive:
+		return
+
+	if amount <= 0:
+		return
+
 	if damage_cooldown.time_left > 0:
 		return
+
 	if health <= 0:
+		die()
 		return
+
 	if not take_damage_sound.is_playing():
 		take_damage_sound.play()
 
-	health = max(health - amount, 0)
+	health = clampi(health - amount, 0, max_health)
 	PlayerStats.health = health
 
 	print("PLAYER TOOK DAMAGE!")
@@ -135,21 +171,42 @@ func take_damage(amount: int) -> void:
 
 	if health <= 0:
 		print("PLAYER DEFEATED!")
+		die()
+		return
 
-	# Make player invincible for a short time
+	# Temporary invincibility after damage
 	damage_cooldown.start()
 
 
 # PLAYER ATTACKS SLIME
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
-	print("PLAYER HITBOX DETECTED: ", body.name)
-
-	if not is_attacking:
+	if not alive or not is_attacking:
 		return
+
+	print("PLAYER HITBOX DETECTED: ", body.name)
 
 	if body.name.to_lower().begins_with("slime"):
 		print("SLIME HIT!")
 
 		if body.has_method("take_damage"):
 			body.take_damage(strength, global_position)
+
+
+# PLAYER DEATH
+
+func die() -> void:
+	if not alive:
+		return
+
+	alive = false
+	is_attacking = false
+	velocity = Vector2.ZERO
+
+	hitbox.set_deferred("monitoring", false)
+	damage_cooldown.stop()
+
+	# Play complete death animation
+	animated_sprite_2d.play("dying")
+
+	print("PLAYER DIED!")
