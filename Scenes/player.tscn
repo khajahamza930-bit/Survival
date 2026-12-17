@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://i3w0puggc1vu" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://5w31ta2un1m" path="res://assets/images/player/Player.png" id="1_v0iea"]
 [ext_resource type="AudioStream" uid="uid://dxb77okgdxe8v" path="res://assets/audio/530444__mellau__whoosh-short-4.wav" id="3_6t5aa"]
-[ext_resource type="AudioStream" uid="uid://xh8ht0s8ibhu" path="res://assets/audio/player_damage.wav" id="4_vgqql"]
+[ext_resource type="AudioStream" uid="uid://bmqidqdwxts0e" path="res://assets/audio/player_damage_trimmed.wav" id="4_vgqql"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tr34o"]
 atlas = ExtResource("1_v0iea")
@@ -460,6 +460,10 @@ pitch_scale = 3.0
 
 [node name="TakeDamage" type="AudioStreamPlayer2D" parent="." unique_id=689181592]
 stream = ExtResource("4_vgqql")
+
+[node name="DamageCooldown" type="Timer" parent="." unique_id=640391758]
+wait_time = 0.5
+one_shot = true
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

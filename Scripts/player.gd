@@ -14,6 +14,7 @@ var strength: int = 20
 @onready var take_damage_sound: AudioStreamPlayer2D = $TakeDamage
 @onready var swing_sword_sound: AudioStreamPlayer2D = $SwingSword
 @onready var hitbox: Area2D = $Hitbox
+@onready var damage_cooldown: Timer = $DamageCooldown
 
 
 func _ready() -> void:
@@ -119,9 +120,12 @@ func update_hitbox_offset() -> void:
 # PLAYER RECEIVES DAMAGE
 
 func take_damage(amount: int) -> void:
+	if damage_cooldown.time_left > 0:
+		return
 	if health <= 0:
 		return
-	take_damage_sound.play()
+	if not take_damage_sound.is_playing():
+		take_damage_sound.play()
 
 	health = max(health - amount, 0)
 	PlayerStats.health = health
@@ -131,6 +135,9 @@ func take_damage(amount: int) -> void:
 
 	if health <= 0:
 		print("PLAYER DEFEATED!")
+
+	# Make player invincible for a short time
+	damage_cooldown.start()
 
 
 # PLAYER ATTACKS SLIME
