@@ -97,8 +97,8 @@ func _on_exit_body_entered(body: Node2D) -> void:
 
 	print("Player reached the exit!")
 
-	# Finish after Level 2.
-	if level >= 2:
+	# Finish after Level 3.
+	if level >= 3:
 		print("Congratulations! All levels completed!")
 		is_transitioning = false
 		return

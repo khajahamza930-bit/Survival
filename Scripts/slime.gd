@@ -9,8 +9,9 @@ var is_alive: bool = true
 var health: int = 100
 var strength: int = 10
 var target: Node2D = null
-var can_attack: bool = true
+var player_in_hitbox: bool = false
 
+@onready var attack_timer: Timer = $"Attack Timer"
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var sight: Area2D = $Sight
 @onready var hitbox: Area2D = $Hitbox
@@ -21,7 +22,6 @@ var can_attack: bool = true
 func _ready() -> void:
 	print("Slime is ready!")
 
-	# Connect signals only if not already connected
 	if not sight.body_entered.is_connected(_on_sight_body_entered):
 		sight.body_entered.connect(_on_sight_body_entered)
 
@@ -30,6 +30,16 @@ func _ready() -> void:
 
 	if not hitbox.body_entered.is_connected(_on_hitbox_body_entered):
 		hitbox.body_entered.connect(_on_hitbox_body_entered)
+
+	if not hitbox.body_exited.is_connected(_on_hitbox_body_exited):
+		hitbox.body_exited.connect(_on_hitbox_body_exited)
+
+	if not attack_timer.timeout.is_connected(_on_attack_timer_timeout):
+		attack_timer.timeout.connect(_on_attack_timer_timeout)
+
+	attack_timer.wait_time = ATTACK_COOLDOWN
+	attack_timer.one_shot = true
+	attack_timer.stop()
 
 	animated_sprite_2d.play("idle")
 
@@ -40,6 +50,8 @@ func _physics_process(_delta: float) -> void:
 
 	if target != null and not is_instance_valid(target):
 		target = null
+		player_in_hitbox = false
+		attack_timer.stop()
 
 	if target != null:
 		var distance := global_position.distance_to(target.global_position)
@@ -70,22 +82,53 @@ func _attack() -> void:
 	animated_sprite_2d.play("attack")
 
 
-# SLIME HITBOX DAMAGE
+# HITBOX ENTERED
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
-	if not is_alive or not can_attack:
+	if not is_alive:
 		return
 
 	if body == target and body.has_method("take_damage"):
-		print("SLIME ATTACKED PLAYER!")
+		player_in_hitbox = true
+		print("PLAYER ENTERED SLIME HITBOX!")
 
-		body.take_damage(strength)
+		_deal_damage()
 
-		can_attack = false
-		await get_tree().create_timer(ATTACK_COOLDOWN).timeout
 
-		if is_instance_valid(self):
-			can_attack = true
+# HITBOX EXITED
+
+func _on_hitbox_body_exited(body: Node2D) -> void:
+	if body == target:
+		player_in_hitbox = false
+		attack_timer.stop()
+
+		print("PLAYER LEFT SLIME HITBOX!")
+
+
+# DEAL DAMAGE
+
+func _deal_damage() -> void:
+	if not is_alive or not player_in_hitbox:
+		return
+
+	if not is_instance_valid(target):
+		return
+
+	if not target.has_method("take_damage"):
+		return
+
+	print("SLIME ATTACKED PLAYER!")
+
+	target.take_damage(strength)
+
+	attack_timer.start()
+
+
+# ATTACK TIMER
+
+func _on_attack_timer_timeout() -> void:
+	if is_alive and player_in_hitbox:
+		_deal_damage()
 
 
 # TAKE DAMAGE
@@ -123,7 +166,10 @@ func take_damage(damage: int, attacker_position: Vector2) -> void:
 func _die() -> void:
 	is_alive = false
 	target = null
+	player_in_hitbox = false
 	velocity = Vector2.ZERO
+
+	attack_timer.stop()
 
 	print("SLIME DEFEATED!")
 
@@ -164,6 +210,8 @@ func _on_sight_body_exited(body: Node2D) -> void:
 		print("PLAYER LEFT SIGHT!")
 
 		target = null
+		player_in_hitbox = false
+		attack_timer.stop()
 		velocity = Vector2.ZERO
 
 		if is_alive:
