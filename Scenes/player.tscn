@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://i3w0puggc1vu" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://5w31ta2un1m" path="res://assets/images/player/Player.png" id="1_v0iea"]
 [ext_resource type="AudioStream" uid="uid://dxb77okgdxe8v" path="res://assets/audio/530444__mellau__whoosh-short-4.wav" id="3_6t5aa"]
+[ext_resource type="AudioStream" uid="uid://xh8ht0s8ibhu" path="res://assets/audio/player_damage.wav" id="4_vgqql"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tr34o"]
 atlas = ExtResource("1_v0iea")
@@ -439,10 +440,6 @@ animation = &"idle_right"
 position = Vector2(-0.25, 3.625)
 shape = SubResource("RectangleShape2D_hqrjl")
 
-[node name="SwingSword" type="AudioStreamPlayer2D" parent="." unique_id=2032698010]
-stream = ExtResource("3_6t5aa")
-pitch_scale = 3.0
-
 [node name="Hitbox" type="Area2D" parent="." unique_id=577870449]
 position = Vector2(7.5, -0.5)
 collision_mask = 2
@@ -456,6 +453,13 @@ limit_left = 0
 limit_top = 0
 limit_right = 2688
 limit_bottom = 1344
+
+[node name="SwingSword" type="AudioStreamPlayer2D" parent="." unique_id=2032698010]
+stream = ExtResource("3_6t5aa")
+pitch_scale = 3.0
+
+[node name="TakeDamage" type="AudioStreamPlayer2D" parent="." unique_id=689181592]
+stream = ExtResource("4_vgqql")
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

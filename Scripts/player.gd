@@ -6,17 +6,20 @@ const SPEED: float = 300.0
 var last_direction: Vector2 = Vector2.RIGHT
 var is_attacking: bool = false
 var hitbox_offset: Vector2
-
-var max_health: int = 100
-var health: int = 100
+var max_health: int
+var health: int
 var strength: int = 20
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-@onready var swing_sword: AudioStreamPlayer2D = $SwingSword
+@onready var take_damage_sound: AudioStreamPlayer2D = $TakeDamage
+@onready var swing_sword_sound: AudioStreamPlayer2D = $SwingSword
 @onready var hitbox: Area2D = $Hitbox
 
 
 func _ready() -> void:
+	# Load health from signleton
+	health = PlayerStats.health
+	max_health = PlayerStats.max_health
 	hitbox_offset = hitbox.position
 	hitbox.monitoring = false
 
@@ -78,7 +81,7 @@ func attack() -> void:
 
 	hitbox.monitoring = true
 
-	swing_sword.play()
+	swing_sword_sound.play()
 
 	play_animation("attack", last_direction)
 
@@ -118,8 +121,10 @@ func update_hitbox_offset() -> void:
 func take_damage(amount: int) -> void:
 	if health <= 0:
 		return
+	take_damage_sound.play()
 
 	health = max(health - amount, 0)
+	PlayerStats.health = health
 
 	print("PLAYER TOOK DAMAGE!")
 	print("PLAYER HEALTH: ", health)
